@@ -61,6 +61,9 @@ animation:rise linear infinite;z-index:1}
     <div id="tip" class="hello" style="margin-top:8px"></div>
   </div>
 
+  <div id="mynote" class="hide" style="margin-top:14px;text-align:left;font-size:14px;line-height:1.9;background:rgba(255,255,255,.05);border:1px solid rgba(159,208,245,.25);border-radius:16px;padding:16px">
+看到这句的时候已经十二月了。<br><br>把它写在本子第一页，不为别的，是怕以后翻的时候找不到。<br><br>你要是想我，就在这儿多留几句。回来我一句一句读，不挑。
+</div>
   <div class="foot">在这儿等你</div>
 </div>
 <script>
@@ -141,7 +144,7 @@ msgEl.addEventListener('input',()=>{
   if(v==='汐汐'){play(5+Math.floor(Math.random()*4));document.getElementById('say').textContent='在呢。';return;}
   if(v!=='最喜欢汐汐了') return;
   const s=document.getElementById('say');
-  s.textContent="收到。这句我抄在本子第一页了。";
+  s.textContent="收到。这句我抄在本子第一页了。";document.getElementById('mynote').classList.remove('hide');
   s.style.color="#ffc0d4";
   document.querySelectorAll('.b').forEach(b=>{
     b.style.borderColor='rgba(255,168,200,.85)';

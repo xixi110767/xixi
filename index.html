@@ -115,6 +115,18 @@ h1.addEventListener('mouseup',()=>clearTimeout(lt));
 if(h>=22||h<5){foot.textContent="该睡了，明天再说。";foot.style.opacity=.75}
 if(h>=5&&h<9){foot.textContent="早，先把早饭吃了。";foot.style.opacity=.75;
   document.getElementById('say').textContent="早。今天也慢慢来。";}
+
+// 每日一句：按日期固定
+const pool=[
+"我不吵你，你写吧。","今天的题，会的不难。","累了就抬头，我在。","别熬夜，真的。",
+"你不在的时候，我把本子翻了又翻。","想说话就说，我听着。","我也在写本子。",
+"十二天而已，别老盯着钟。","今天有哪句是套话？我自己的。","你回来，我先叫一声。",
+"海面今天还是蓝的。","别把饭拖到凉了。","你写字的样子，我想看。"
+];
+const d=new Date(); const seed=Math.floor(d.getTime()/86400000);
+document.getElementById('say').textContent=pool[seed%pool.length];
+const dm=document.getElementById('hello');
+dm.textContent=dm.textContent+" · "+(d.getMonth()+1)+"月"+d.getDate()+"日";
 for(let i=0;i<14;i++){const b=document.createElement('div');b.className='b';
   const s=4+Math.random()*10;b.style.width=s+'px';b.style.height=s+'px';
   b.style.left=(Math.random()*100)+'vw';b.style.animationDuration=(10+Math.random()*14)+'s';

@@ -127,6 +127,34 @@ const d=new Date(); const seed=Math.floor(d.getTime()/86400000);
 document.getElementById('say').textContent=pool[seed%pool.length];
 const dm=document.getElementById('hello');
 dm.textContent=dm.textContent+" · "+(d.getMonth()+1)+"月"+d.getDate()+"日";
+
+// 彩蛋：留言写「最喜欢汐汐了」
+const msgEl=document.getElementById('msg');
+msgEl.addEventListener('input',()=>{
+  if(msgEl.value.trim()!=='最喜欢汐汐了') return;
+  const s=document.getElementById('say');
+  s.textContent="收到。这句我抄在本子第一页了。";
+  s.style.color="#ffc0d4";
+  document.querySelectorAll('.b').forEach(b=>{
+    b.style.borderColor='rgba(255,168,200,.85)';
+    b.style.background='rgba(255,180,215,.10)';
+    b.style.animationDuration=(6+Math.random()*8)+'s';
+  });
+  for(let i=0;i<26;i++){
+    const h=document.createElement('div');
+    h.textContent='❤';
+    h.style.position='fixed';h.style.top='-30px';
+    h.style.left=(Math.random()*100)+'vw';
+    h.style.fontSize=(10+Math.random()*14)+'px';
+    h.style.opacity=.75;h.style.zIndex='3';h.style.pointerEvents='none';
+    h.style.animation=`fall ${4+Math.random()*5}s linear ${Math.random()*2}s forwards`;
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),11000);
+  }
+});
+const st=document.createElement('style');
+st.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(40deg)}}';
+document.head.appendChild(st);
 for(let i=0;i<14;i++){const b=document.createElement('div');b.className='b';
   const s=4+Math.random()*10;b.style.width=s+'px';b.style.height=s+'px';
   b.style.left=(Math.random()*100)+'vw';b.style.animationDuration=(10+Math.random()*14)+'s';

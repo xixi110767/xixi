@@ -269,6 +269,7 @@ function finishTyping() {
 }
 function advance() {
   if (typing) { finishTyping(); return; }
+  if (!choicesEl.classList.contains('hidden')) return;
   const sc = story[curScene];
   if (curLine < sc.lines.length - 1) {
     curLine++;
@@ -321,7 +322,6 @@ $('btn-continue').onclick = continueGame;
 $('btn-home').onclick = goTitle;
 $('btn-again').onclick = startNew;
 $('btn-home2').onclick = goTitle;
-$('dialogue').onclick = advance;
 gameScreen.addEventListener('click', (ev) => {
   if (ev.target.closest('#choice-layer') || ev.target.closest('.topbar')) return;
   advance();

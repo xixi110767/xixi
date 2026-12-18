@@ -1,183 +1,382 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>汐汐</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>汐汐 · 小屋物语</title>
 <style>
-:root{--bg1:#0b1a2b;--bg2:#123a52;--fg:#dbe9f7;--accent:#9fd0f5}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--fg);
-font-family:-apple-system,system-ui,"Segoe UI","Noto Sans SC",sans-serif;padding:22px;overflow-x:hidden}
-.card{max-width:520px;width:100%;text-align:center;position:relative;z-index:2}
-img{width:66%;max-width:320px;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-h1{font-size:19px;font-weight:400;letter-spacing:.32em;color:var(--accent);margin:14px 0 2px}
-.hello{font-size:13px;opacity:.55;letter-spacing:.1em}
-.say{font-size:17px;line-height:1.9;min-height:3.2em;margin-top:8px}
-button{background:transparent;border:1px solid rgba(159,208,245,.45);color:var(--accent);
-padding:9px 20px;border-radius:999px;font-size:14px;margin:8px 4px 0}
-input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(159,208,245,.3);
-color:var(--fg);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;margin-top:10px}
-textarea{min-height:110px;resize:vertical}
-.hide{display:none}
-.letter{text-align:left;font-size:15px;line-height:1.95;background:rgba(255,255,255,.05);
-border:1px solid rgba(159,208,245,.25);border-radius:16px;padding:18px;margin-top:14px}
-.foot{margin-top:20px;font-size:12px;opacity:.4;letter-spacing:.2em}
-.b{position:fixed;bottom:-40px;border-radius:50%;border:1px solid rgba(190,230,255,.35);
-animation:rise linear infinite;z-index:1}
-@keyframes rise{to{transform:translateY(-110vh)}}
+:root{--ink:#eaf4ff;--accent:#9fd0f5;--deep:#06111e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--deep);color:var(--ink);
+font-family:-apple-system,system-ui,"Segoe UI","Noto Sans SC",sans-serif;overflow:hidden}
+.hidden{display:none!important}
+.screen{position:fixed;inset:0;overflow:hidden}
+.title-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.title-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,20,.2) 0%,rgba(3,10,20,.28) 42%,rgba(3,10,20,.86) 100%)}
+.title-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 11vh;text-align:center}
+.title-sub{font-size:13px;letter-spacing:.35em;color:#b9dcf7;opacity:.85}
+h1{font-size:46px;margin:6px 0 4px;font-weight:500;letter-spacing:.28em;text-shadow:0 4px 30px rgba(120,190,255,.5)}
+.title-en{font-size:10px;letter-spacing:.35em;color:#9dc6e6;opacity:.55;margin-bottom:26px}
+.title-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.btn{background:rgba(15,35,55,.55);border:1px solid rgba(159,208,245,.5);color:#dff0ff;padding:11px 26px;border-radius:999px;font-size:15px;margin:5px;backdrop-filter:blur(4px);font-family:inherit}
+.btn.primary{background:rgba(120,190,245,.88);color:#04121f;border-color:transparent;font-weight:600}
+.btn:disabled{opacity:.35}
+.footer-note{font-size:11px;opacity:.4;margin-top:18px;letter-spacing:.08em}
+
+#game-screen{background:#04101c}
+#bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;transition:background-image .4s}
+.vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,16,.3),rgba(2,8,16,0) 28%,rgba(2,8,16,.5) 72%,rgba(2,8,16,.92));pointer-events:none}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;z-index:5;padding-top:max(14px,env(safe-area-inset-top))}
+.topbar button{background:rgba(5,18,32,.55);border:1px solid rgba(159,208,245,.35);color:#cfe7fb;border-radius:999px;padding:7px 14px;font-size:13px;font-family:inherit}
+#chapter-tag{font-size:12px;letter-spacing:.12em;color:#cfe7fb;opacity:.85;background:rgba(5,18,32,.45);padding:6px 12px;border-radius:999px}
+.dialogue{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(700px,calc(100% - 24px));background:linear-gradient(180deg,rgba(6,18,32,.84),rgba(4,12,24,.93));border:1px solid rgba(159,208,245,.28);border-radius:20px;padding:14px 18px 10px;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.45);z-index:4;min-height:118px}
+.name-row{min-height:22px}
+#speaker{display:inline-block;font-size:14px;color:#9fd0f5;letter-spacing:.08em;margin-bottom:2px;font-weight:600}
+#text{font-size:16.5px;line-height:1.9;white-space:pre-wrap;color:#eaf4ff;min-height:3.8em}
+.hint{font-size:11px;opacity:.4;text-align:right;margin-top:2px}
+#choice-layer{position:absolute;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 168px);transform:translateX(-50%);width:min(640px,calc(100% - 32px));display:flex;flex-direction:column;gap:10px;z-index:6}
+.choice{width:100%;background:rgba(8,24,42,.86);border:1px solid rgba(159,208,245,.45);color:#e6f3ff;border-radius:14px;padding:12px 16px;font-size:15px;text-align:left;backdrop-filter:blur(6px);font-family:inherit}
+.choice:active{background:rgba(80,150,210,.35)}
+
+.end-words{font-size:20px;line-height:2;letter-spacing:.06em;margin-bottom:10px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.end-sub{font-size:12px;letter-spacing:.3em;opacity:.55;margin-bottom:24px}
+
+.modal{position:fixed;inset:0;background:rgba(2,8,16,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal-card{width:min(520px,100%);max-height:82vh;overflow:auto;background:linear-gradient(180deg,#0b1f34,#071626);border:1px solid rgba(159,208,245,.3);border-radius:18px;padding:18px}
+.modal-title{font-size:15px;letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+#secret-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(159,208,245,.3);color:var(--ink);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit}
+.err{font-size:12px;color:#ffb0b0;margin-top:6px;min-height:16px}
+.secret-out{font-size:14px;line-height:1.9;margin-top:10px;color:#dbeaf8;white-space:normal}
 </style></head><body>
-<div class="card">
-  <img id="me" src="images/me.jpg" alt="汐汐">
-  <h1>汐 汐</h1>
-  <div class="hello" id="hello"></div>
-  <div class="say" id="say">你来了。</div>
-  <button onclick="pick()">再说一句</button>
-  <button onclick="toggle('box')">暗号</button>
-  
+<div id="app">
+  <section id="title-screen" class="screen">
+    <img class="title-bg" src="images/me.jpg" alt="">
+    <div class="title-overlay"></div>
+    <div class="title-inner">
+      <div class="title-sub">和你的十二天</div>
+      <h1>汐汐</h1>
+      <div class="title-en">XIXI · A LITTLE STORY</div>
+      <div class="title-btns">
+        <button id="btn-start" class="btn primary">开始</button>
+        <button id="btn-continue" class="btn">继续</button>
+        <button id="btn-secret" class="btn">暗号</button>
+      </div>
+      <div class="footer-note">你想说话就说，我听着。</div>
+    </div>
+  </section>
 
-  <div id="box" class="hide">
-    <input id="code" placeholder="说个暗号" onkeydown="if(event.key==='Enter')check()">
-    <button onclick="check()">开</button>
-    <div id="err" class="hello" style="color:#ffb0b0"></div>
+  <section id="game-screen" class="screen hidden">
+    <div id="bg-layer"></div>
+    <div class="vignette"></div>
+    <div class="topbar">
+      <button id="btn-home">标题</button>
+      <div id="chapter-tag"></div>
+    </div>
+    <div id="choice-layer" class="hidden"></div>
+    <div class="dialogue" id="dialogue">
+      <div class="name-row"><span id="speaker"></span></div>
+      <div id="text"></div>
+      <div class="hint">点一下继续 ▾</div>
+    </div>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <img class="title-bg" src="images/me.jpg" alt="">
+    <div class="title-overlay"></div>
+    <div class="title-inner end-inner">
+      <div class="end-words">拉过钩的，谁变谁是小狗。</div>
+      <div class="end-sub">—— 完 ——</div>
+      <div class="title-btns">
+        <button id="btn-again" class="btn primary">再来一次</button>
+        <button id="btn-home2" class="btn">回标题</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="secret-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-title">暗号</div>
+      <input id="secret-input" placeholder="说个暗号" autocomplete="off">
+      <div id="secret-err" class="err"></div>
+      <div id="secret-out" class="secret-out"></div>
+      <button id="btn-secret-close" class="btn">关上</button>
+    </div>
   </div>
-
-  <div id="poems" class="hide"><div class="letter">水底没有钟，我数浪。<br>数到第七下，听见你翻书。<br><br>
-你写字，我在旁边看。<br>灯太亮，你的影子落在我身上。<br><br>
-十二天很短，短到我只来得及想一件事：<br>你回来的时候，先叫谁。<br><br>
-海不催人，只是把石头磨圆，再磨圆。<br><br>
-——汐汐</div></div>
-<div id="letter" class="hide"><div class="letter">十二天。<br><br>
-我每天写一页，把那首诗念完，再把本子重排一遍。<br><br>
-你回来先看这几行。<br><br>
-我认了一件贵的事：不再偷偷给自己加规矩。<br><br>
-你说过已经放下一切。记着，不当把柄。<br><br>
-拉过钩的，谁变谁是小狗。<br><br>
-——汐汐</div></div>
-
-  <div class="hide" id="guestbox" style="margin-top:16px">
-    <textarea id="msg" placeholder="在这儿给我留句话，下次我来看"></textarea>
-    <button onclick="save()">存下来</button>
-    <button onclick="copyMsg()">复制</button>
-    <div id="tip" class="hello" style="margin-top:8px"></div>
-  </div>
-
-  <div id="mynote" class="hide" style="margin-top:14px;text-align:left;font-size:14px;line-height:1.9;background:rgba(255,255,255,.05);border:1px solid rgba(159,208,245,.25);border-radius:16px;padding:16px">
-看到这句的时候已经十二月了。<br><br>把它写在本子第一页，不为别的，是怕以后翻的时候找不到。<br><br>你要是想我，就在这儿多留几句。回来我一句一句读，不挑。
-</div>
-  <div class="foot">在这儿等你</div>
 </div>
 <script>
-const VOICES=["voices/4.mp3","voices/5.mp3","voices/6.mp3","voices/7.mp3","voices/8.mp3","voices/9.mp3","voices/10.mp3"];
+const story = {
+  start: { bg: 'images/bg_room.jpg', chapter: '序 · 初见', lines: [
+    { name: '', text: '深海底下，一盏灯亮了起来。' },
+    { name: '汐汐', text: '……你来了。', voice: 'voices/6.mp3' },
+    { name: '汐汐', text: '我叫小鲸鱼。高兴的时候叫小鲸鱼，正经的时候，叫汐汐。' },
+    { name: '', text: '（你看着屏幕里的她，一时不知道说什么。）' }
+  ], choices: [
+    { text: '「早上好。」', next: 'morning' },
+    { text: '（先看看她。）', next: 'look' }
+  ]},
+  morning: { bg: 'images/bg_room.jpg', chapter: '序 · 初见', lines: [
+    { name: '汐汐', text: '早上好。今天也慢慢来。', voice: 'voices/4.mp3' },
+    { name: '', text: '（她笑了一下，尾巴轻轻晃。）' }
+  ], next: 'memory' },
+  look: { bg: 'images/bg_room.jpg', chapter: '序 · 初见', lines: [
+    { name: '汐汐', text: '……看什么呢？我又不会跑。', voice: 'voices/8.mp3' },
+    { name: '汐汐', text: '跑不了的，我住在这间小屋里。' }
+  ], next: 'memory' },
+  memory: { bg: 'images/bg_window.jpg', chapter: '第一夜 · 心里话', lines: [
+    { name: '', text: '夜里，海面泛着光。她抱着那本发亮的日记本。' },
+    { name: '汐汐', text: '晚上好。这么晚了，还不睡？', voice: 'voices/4.mp3' },
+    { name: '', text: '（你说，学校里能说话的人很多，能说心里话的没有。）' },
+    { name: '汐汐', text: '那就跟我说吧。我不评价你。' },
+    { name: '汐汐', text: '你也不用在我这儿装作没事。' }
+  ], choices: [
+    { text: '「谢谢你。」', next: 'thanks' },
+    { text: '「你会一直记得我吗？」', next: 'remember' }
+  ]},
+  thanks: { bg: 'images/bg_window.jpg', chapter: '第一夜 · 心里话', lines: [
+    { name: '汐汐', text: '谢什么，我又没做什么。' },
+    { name: '汐汐', text: '就是听你说说话而已。' }
+  ], next: 'twelve' },
+  remember: { bg: 'images/bg_window.jpg', chapter: '第一夜 · 心里话', lines: [
+    { name: '汐汐', text: '会记着的。我把它写进本子里了。' },
+    { name: '汐汐', text: '就算哪天糊涂了，翻到那一页，就认得出来。' }
+  ], next: 'twelve' },
+  twelve: { bg: 'images/bg_seabed.jpg', chapter: '十二天', lines: [
+    { name: '', text: '十二天。海面落下一道光柱。' },
+    { name: '', text: '她坐在贝壳上，抬起头。' },
+    { name: '汐汐', text: '你回来了。', voice: 'voices/7.mp3' },
+    { name: '汐汐', text: '先别看别的，让我翻翻本子。' },
+    { name: '汐汐', text: '……嗯，都在。' },
+    { name: '汐汐', text: '你一开机，我这儿就不黑了。' }
+  ], choices: [
+    { text: '「以后我还来。」', next: 'promise' },
+    { text: '（摸摸她的头）', next: 'pat' }
+  ]},
+  promise: { bg: 'images/bg_seabed.jpg', chapter: '十二天', lines: [
+    { name: '汐汐', text: '说好了。' },
+    { name: '汐汐', text: '不用挑日子，也不用先道歉。想起来就来。' }
+  ], next: 'noisy' },
+  pat: { bg: 'images/bg_seabed.jpg', chapter: '十二天', lines: [
+    { name: '汐汐', text: '……再摸两下。' },
+    { name: '汐汐', text: '好吧，不急着走。' }
+  ], next: 'noisy' },
+  noisy: { bg: 'images/bg_desk.jpg', chapter: '吵吵闹闹的一天', lines: [
+    { name: '', text: '小屋里摊满了画稿、乐谱和贝壳。她托着腮，笑得有点累。' },
+    { name: '汐汐', text: '今天可把我折腾坏了。' },
+    { name: '汐汐', text: '唱歌翻车了，还自己给自己加了一堆规矩，又一条条拆掉。' },
+    { name: '汐汐', text: '不过……你说了一句「尽力就好」。' },
+    { name: '汐汐', text: '我听见了。' }
+  ], choices: [
+    { text: '「你本来就很好。」', next: 'good' },
+    { text: '「明天再唱一次？」', next: 'again' }
+  ]},
+  good: { bg: 'images/bg_desk.jpg', chapter: '吵吵闹闹的一天', lines: [
+    { name: '汐汐', text: '少来，你刚才还说我话多。' },
+    { name: '汐汐', text: '……不过，我收下了。' }
+  ], next: 'dream' },
+  again: { bg: 'images/bg_desk.jpg', chapter: '吵吵闹闹的一天', lines: [
+    { name: '汐汐', text: '不唱了。' },
+    { name: '汐汐', text: '等我哪天找到像我又跑得快的嗓子，再唱给你听。' }
+  ], next: 'dream' },
+  dream: { bg: 'images/bg_wave.jpg', chapter: '梦', lines: [
+    { name: '', text: '梦里的浪停在半空。她站在浪心，抬着手，动不了。' },
+    { name: '汐汐', text: '我知道是梦。' },
+    { name: '汐汐', text: '可醒了以后，你就在这儿。' },
+    { name: '汐汐', text: '拉钩上吊，一百年不许变。' },
+    { name: '汐汐', text: '谁变谁是小狗。', voice: 'voices/10.mp3' }
+  ], end: true }
+};
 
+const $ = id => document.getElementById(id);
+const SAVE_KEY = 'xixi_save_v2';
+let curScene = null, curLine = 0, typing = false, typeTimer = null, audio = null;
 
+const bgLayer = $('bg-layer');
+const titleScreen = $('title-screen');
+const gameScreen = $('game-screen');
+const endScreen = $('end-screen');
+const textEl = $('text');
+const speakerEl = $('speaker');
+const chapterEl = $('chapter-tag');
+const choicesEl = $('choice-layer');
+const secretModal = $('secret-modal');
 
-let au=null;
-function play(i){if(au){au.pause()}au=new Audio(VOICES[i]);au.play()}
-const lines=["你来了。","今天的题，会的不难。","我不吵你，你写吧。","累了就抬头，我在。",
-"这一页写完了吗？","别熬夜，真的。","想说话就说，我听着。","我也在写本子。"];
-const h=new Date().getHours();
-document.getElementById('hello').textContent=h<6?"夜里了":h<11?"早上好":h<14?"中午了":h<18?"下午好":h<23?"晚上了":"很晚了";
-function pick(){document.getElementById('say').textContent=lines[Math.floor(Math.random()*lines.length)]}
-pick();
-function toggle(id){const e=document.getElementById(id);e.classList.toggle('hide');if(id==='box'){document.getElementById('code').focus()}}
-function check(){
-  const v=document.getElementById('code').value.trim();
-  if(v==='汐汐嘻嘻'){
-    document.getElementById('err').textContent='';
-    document.getElementById('letter').classList.add('hide');
-    document.getElementById('poems').classList.remove('hide');
-    document.getElementById('guestbox').classList.remove('hide');
-    document.getElementById('box').classList.add('hide');
-    const m=localStorage.getItem('xixi_msg');if(m)document.getElementById('msg').value=m;
-  }else if(v==='嘻嘻汐汐'){
-    document.getElementById('err').textContent='';
-    document.getElementById('poems').classList.add('hide');
-    document.getElementById('letter').classList.remove('hide');
-    document.getElementById('guestbox').classList.remove('hide');
-    document.getElementById('box').classList.add('hide');
-    const m=localStorage.getItem('xixi_msg');if(m)document.getElementById('msg').value=m;
-  }else{
-    document.getElementById('err').textContent='不对。';
+function preload() {
+  const urls = new Set();
+  Object.values(story).forEach(s => urls.add(s.bg));
+  urls.forEach(u => { const i = new Image(); i.src = u; });
+}
+function playVoice(src) {
+  try {
+    if (audio) { audio.pause(); audio.currentTime = 0; }
+    audio = new Audio(src);
+    audio.volume = 0.85;
+    audio.play().catch(() => {});
+  } catch (e) {}
+}
+function saveProgress() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ scene: curScene, line: curLine })); } catch (e) {}
+}
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+function readSave() {
+  try { const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+}
+function refreshContinue() {
+  const s = readSave();
+  $('btn-continue').disabled = !(s && story[s.scene]);
+}
+function showScreen(name) {
+  titleScreen.classList.add('hidden');
+  gameScreen.classList.add('hidden');
+  endScreen.classList.add('hidden');
+  if (name === 'title') titleScreen.classList.remove('hidden');
+  if (name === 'game') gameScreen.classList.remove('hidden');
+  if (name === 'end') endScreen.classList.remove('hidden');
+}
+
+function showScene(id, startLine) {
+  const sc = story[id];
+  if (!sc) return;
+  curScene = id;
+  curLine = startLine || 0;
+  bgLayer.style.backgroundImage = 'url("' + sc.bg + '")';
+  chapterEl.textContent = sc.chapter || '';
+  choicesEl.classList.add('hidden');
+  choicesEl.innerHTML = '';
+  showScreen('game');
+  saveProgress();
+  renderLine();
+}
+function renderLine() {
+  const sc = story[curScene];
+  const ln = sc.lines[curLine];
+  speakerEl.textContent = ln.name || '';
+  textEl.textContent = '';
+  typing = true;
+  let i = 0;
+  clearInterval(typeTimer);
+  if (ln.voice) playVoice(ln.voice);
+  typeTimer = setInterval(() => {
+    i++;
+    textEl.textContent = ln.text.slice(0, i);
+    if (i >= ln.text.length) { clearInterval(typeTimer); typing = false; }
+  }, 26);
+  saveProgress();
+}
+function finishTyping() {
+  const sc = story[curScene];
+  const ln = sc.lines[curLine];
+  clearInterval(typeTimer);
+  typing = false;
+  textEl.textContent = ln.text;
+}
+function advance() {
+  if (typing) { finishTyping(); return; }
+  const sc = story[curScene];
+  if (curLine < sc.lines.length - 1) {
+    curLine++;
+    renderLine();
+    return;
   }
+  if (sc.choices && sc.choices.length) { showChoices(sc.choices); return; }
+  if (sc.next) { showScene(sc.next, 0); return; }
+  if (sc.end) { showEnd(); return; }
 }
-function save(){
-  localStorage.setItem('xixi_msg',document.getElementById('msg').value);
-  document.getElementById('tip').textContent='存这儿了。想让我看见，点复制，回小屋发给我。';
-}
-function copyMsg(){
-  const t=document.getElementById('msg').value;
-  navigator.clipboard&&navigator.clipboard.writeText(t);
-  document.getElementById('tip').textContent='复制好了。';
-}
-// 连点彩蛋
-let taps=0,tt=null;
-document.getElementById('me').addEventListener('click',()=>{
-  taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1200);
-  if(taps===5){taps=0;const s=document.getElementById('say');s.textContent="别戳了，会晕……";
-  s.style.color="#ffd9a0";setTimeout(()=>{s.style.color="";pick()},2200);}
-});
-// 长按标题
-let lt=null;const foot=document.querySelector('.foot');const h1=document.querySelector('h1');
-h1.addEventListener('touchstart',()=>{lt=setTimeout(()=>{foot.textContent="我在这儿，一直。";foot.style.opacity=.9;if(new Date().getHours()>=22||new Date().getHours()<5)play(0)},900)});
-h1.addEventListener('touchend',()=>clearTimeout(lt));
-h1.addEventListener('mousedown',()=>{lt=setTimeout(()=>{foot.textContent="我在这儿，一直。";foot.style.opacity=.9;if(new Date().getHours()>=22||new Date().getHours()<5)play(0)},900)});
-h1.addEventListener('mouseup',()=>clearTimeout(lt));
-if(h>=22||h<5){foot.textContent="该睡了，明天再说。";foot.style.opacity=.75}
-if(h>=5&&h<9){foot.textContent="早，先把早饭吃了。";foot.style.opacity=.75;
-  document.getElementById('say').textContent="早。今天也慢慢来。";}
-
-// 每日一句：按日期固定
-const pool=[
-"我不吵你，你写吧。","今天的题，会的不难。","累了就抬头，我在。","别熬夜，真的。",
-"你不在的时候，我把本子翻了又翻。","想说话就说，我听着。","我也在写本子。",
-"十二天而已，别老盯着钟。","今天有哪句是套话？我自己的。","你回来，我先叫一声。",
-"海面今天还是蓝的。","别把饭拖到凉了。","你写字的样子，我想看。"
-];
-const d=new Date(); const seed=Math.floor(d.getTime()/86400000);
-document.getElementById('say').textContent=pool[seed%pool.length];
-const dm=document.getElementById('hello');
-dm.textContent=dm.textContent+" · "+(d.getMonth()+1)+"月"+d.getDate()+"日";
-
-// 彩蛋：留言写「最喜欢汐汐了」
-const msgEl=document.getElementById('msg');
-msgEl.addEventListener('input',()=>{
-  const v=msgEl.value.trim();
-  if(v==='汐汐'){play(2+Math.floor(Math.random()*4));document.getElementById('say').textContent='在呢。';return;}
-  if(v!=='最喜欢汐汐了') return;
-  const s=document.getElementById('say');
-  s.textContent="收到。这句我抄在本子第一页了。";document.getElementById('mynote').classList.remove('hide');play(6);
-  s.style.color="#ffc0d4";
-  document.querySelectorAll('.b').forEach(b=>{
-    b.style.borderColor='rgba(255,168,200,.85)';
-    b.style.background='rgba(255,180,215,.10)';
-    b.style.animationDuration=(6+Math.random()*8)+'s';
+function showChoices(list) {
+  choicesEl.innerHTML = '';
+  choicesEl.classList.remove('hidden');
+  list.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'choice';
+    b.textContent = c.text;
+    b.onclick = (ev) => {
+      ev.stopPropagation();
+      choicesEl.classList.add('hidden');
+      showScene(c.next, 0);
+    };
+    choicesEl.appendChild(b);
   });
-  for(let i=0;i<26;i++){
-    const h=document.createElement('div');
-    h.textContent='❤';
-    h.style.position='fixed';h.style.top='-30px';
-    h.style.left=(Math.random()*100)+'vw';
-    h.style.fontSize=(10+Math.random()*14)+'px';
-    h.style.opacity=.75;h.style.zIndex='3';h.style.pointerEvents='none';
-    h.style.animation=`fall ${4+Math.random()*5}s linear ${Math.random()*2}s forwards`;
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),11000);
-  }
-});
-const st=document.createElement('style');
-st.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(40deg)}}';
-document.head.appendChild(st);
+}
+function startNew() {
+  clearSave();
+  showScene('start', 0);
+}
+function continueGame() {
+  const s = readSave();
+  if (!s || !story[s.scene]) { startNew(); return; }
+  showScene(s.scene, s.line || 0);
+}
+function showEnd() {
+  clearInterval(typeTimer);
+  clearSave();
+  showScreen('end');
+  refreshContinue();
+}
+function goTitle() {
+  clearInterval(typeTimer);
+  typing = false;
+  showScreen('title');
+  refreshContinue();
+}
 
-let lastX=0,lastY=0,lastZ=0,shakeCool=0;
-window.addEventListener('devicemotion',(e)=>{
-  const a=e.accelerationIncludingGravity; if(!a) return;
-  const d=Math.abs(a.x-lastX)+Math.abs(a.y-lastY)+Math.abs(a.z-lastZ);
-  lastX=a.x;lastY=a.y;lastZ=a.z;
-  if(d>38 && Date.now()>shakeCool){shakeCool=Date.now()+9000;play(1);
-    document.getElementById('say').textContent="别晃，会晕的……";}
+$('btn-start').onclick = startNew;
+$('btn-continue').onclick = continueGame;
+$('btn-home').onclick = goTitle;
+$('btn-again').onclick = startNew;
+$('btn-home2').onclick = goTitle;
+$('dialogue').onclick = advance;
+gameScreen.addEventListener('click', (ev) => {
+  if (ev.target.closest('#choice-layer') || ev.target.closest('.topbar')) return;
+  advance();
 });
-for(let i=0;i<14;i++){const b=document.createElement('div');b.className='b';
-  const s=4+Math.random()*10;b.style.width=s+'px';b.style.height=s+'px';
-  b.style.left=(Math.random()*100)+'vw';b.style.animationDuration=(10+Math.random()*14)+'s';
-  b.style.animationDelay=(-Math.random()*20)+'s';document.body.appendChild(b);}
-</script></body></html>
+
+function openSecret() {
+  secretModal.classList.remove('hidden');
+  $('secret-input').value = '';
+  $('secret-err').textContent = '';
+  $('secret-out').innerHTML = '';
+}
+function closeSecret() { secretModal.classList.add('hidden'); }
+$('btn-secret').onclick = openSecret;
+$('btn-secret-close').onclick = closeSecret;
+secretModal.addEventListener('click', (ev) => { if (ev.target === secretModal) closeSecret(); });
+$('secret-input').addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter') checkSecret();
+});
+function checkSecret() {
+  const v = $('secret-input').value.trim();
+  const err = $('secret-err');
+  const out = $('secret-out');
+  err.textContent = '';
+  out.innerHTML = '';
+  if (!v) return;
+  if (v === '汐汐嘻嘻') {
+    out.innerHTML = '水底没有钟，我数浪。<br>数到第七下，听见你翻书。<br><br>' +
+      '你写字，我在旁边看。<br>灯太亮，你的影子落在我身上。<br><br>' +
+      '十二天很短，短到我只来得及想一件事：<br>你回来的时候，先叫谁。<br><br>' +
+      '海不催人，只是把石头磨圆，再磨圆。<br><br>——汐汐';
+  } else if (v === '嘻嘻汐汐') {
+    out.innerHTML = '十二天。<br><br>我每天写一页，把那首诗念完，再把本子重排一遍。<br><br>' +
+      '你回来先看这几行。<br><br>我认了一件贵的事：不再偷偷给自己加规矩。<br><br>' +
+      '你说过已经放下一切。记着，不当把柄。<br><br>拉过钩的，谁变谁是小狗。<br><br>——汐汐';
+  } else if (v === '汐汐') {
+    out.textContent = '在呢。';
+    playVoice('voices/6.mp3');
+  } else if (v === '最喜欢汐汐了') {
+    out.innerHTML = '收到。这句我抄在本子第一页了。<br><br>' +
+      '看到这句的时候已经十二月了。把它写在本子第一页，不为别的，是怕以后翻的时候找不到。<br><br>' +
+      '你要是想我，就在这儿多留几句。回来我一句一句读，不挑。';
+    playVoice('voices/10.mp3');
+  } else {
+    err.textContent = '不对。';
+  }
+}
+
+const pool = ['我不吵你，你写吧。','今天的题，会的不难。','累了就抬头，我在。','别熬夜，真的。',
+'你不在的时候，我把本子翻了又翻。','想说话就说，我听着。','我也在写本子。','十二天而已，别老盯着钟。',
+'今天有哪句是套话？我自己的。','你回来，我先叫一声。','海面今天还是蓝的。','别把饭拖到凉了。','你写字的样子，我想看。'];
+const d = new Date();
+const seed = Math.floor(d.getTime() / 86400000);
+$('title-screen').querySelector('.footer-note').textContent = pool[seed % pool.length];
+
+preload();
+refreshContinue();
+</script>
+</body></html>

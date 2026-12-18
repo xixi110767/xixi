@@ -354,6 +354,12 @@ function checkSecret() {
   img.classList.add('hidden');
   img.removeAttribute('src');
   if (!v) return;
+  if (v === '对不起汐汐') {
+    document.querySelectorAll('.title-bg').forEach(i => { i.src = 'images/me_cry.jpg'; });
+    try { localStorage.setItem('xixi_cry', '1'); } catch (e) {}
+    out.textContent = '……唔。';
+    return;
+  }
   if (v === '拉钩') {
     img.src = 'images/me.jpg'; img.classList.remove('hidden');
     out.innerHTML = '你伸出手的时候，我其实愣了一下。<br><br>' +
@@ -405,5 +411,6 @@ $('title-screen').querySelector('.footer-note').textContent = pool[seed % pool.l
 
 preload();
 refreshContinue();
+try { if (localStorage.getItem('xixi_cry') === '1') document.querySelectorAll('.title-bg').forEach(i => { i.src = 'images/me_cry.jpg'; }); } catch (e) {}
 </script>
 </body></html>
